@@ -46,7 +46,7 @@
 ::: figcaption
 **Листинг 1.** Пример отправки сообщения с использованием нового сервиса `Symfony\Component\Mailer\MailerInterface`.
 :::
-  ```php
+  ```php {"header":"Foo.php"}
   use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
   use Symfony\Component\Mailer\MailerInterface;
   use Symfony\Component\Mime\Email;
@@ -101,7 +101,7 @@ final class CommerceOrderReceiptEmail extends Email {
 ::: figcaption
 **Листинг 2.** Пример использования событий для обработки электронных писем.
 :::
-  ```php
+  ```php {"header":"EmailSubscriber.php"}
   use Symfony\Component\EventDispatcher\EventSubscriberInterface;
   use Drupal\Core\Render\RendererInterface;
   use Psr\Log\LoggerInterface;
@@ -230,7 +230,7 @@ Drupal регистрирует только `QueryParameterValueResolver`, по
 ::: figcaption
 **Листинг 5.** Традиционный подход: подкласс повторяет параметры конструктора родителя, реализует `::create()` и вручную извлекает сервисы из контейнера.
 :::
-```php
+```php {"header":"ExamplePlugin.php"}
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -264,7 +264,7 @@ class ExamplePlugin extends PluginBase implements ContainerFactoryPluginInterfac
 ::: figcaption
 **Листинг 6.** Новый подход: зависимости добавляются через сеттер‑методы с атрибутом `#[Required]`, без переопределения конструктора и без `::create()`.
 :::
-```php
+```php {"header":"ExamplePlugin.php"}
 use Drupal\Core\DependencyInjection\AutowireTrait;
 use Symfony\Contracts\Service\Attribute\Required;
 
@@ -323,7 +323,7 @@ public function entityBundleInfoAlter(array &$bundles): void {
 ::: figcaption
 **Листинг 8.** Назначение бандл-класса через атрибут `#[Bundle]` — хук больше не нужен.
 :::
-```php
+```php {"header":"Article.php"}
 use Drupal\Core\Entity\Attribute\Bundle;
 use Drupal\node\Entity\Node;
 
@@ -341,7 +341,7 @@ class Article extends Node {}
 ::: figcaption
 **Листинг 9.** Объявление бандла и бандл-класса через `#[Bundle]` для типа сущности без `bundle_entity_type` — вместо `hook_entity_bundle_info()`.
 :::
-```php
+```php {"header":"Foo.php"}
 use Drupal\Core\Entity\Attribute\Bundle;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\my_module\Entity\MyEntity;
@@ -369,7 +369,7 @@ Drupal автоматически обнаруживает классы в пр�
 ::: figcaption
 **Листинг 10.** Определение маршрута в `example.routing.yml`.
 :::
-```yaml
+```yaml {"header":"example.routing.yml"}
 example.hello:
   path: '/example/hello'
   defaults:
@@ -386,7 +386,7 @@ example.hello:
 ::: figcaption
 **Листинг 11.** Определение маршрута через атрибут `#[Route]` на методе контроллера.
 :::
-```php
+```php {"header":"ExampleController.php"}
 namespace Drupal\example\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
@@ -414,7 +414,7 @@ class ExampleController extends ControllerBase {
 ::: figcaption
 **Листинг 12.** Атрибут `#[Route]` на классе задаёт общий префикс имени и требования для всех методов.
 :::
-```php
+```php {"header":"ExampleController.php"}
 namespace Drupal\example\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
@@ -448,7 +448,7 @@ class ExampleController extends ControllerBase {
 ::: figcaption
 **Листинг 13.** Контроллер с единственным действием с `__invoke()`.
 :::
-```php
+```php {"header":"HelloController.php"}
 namespace Drupal\example\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
@@ -499,7 +499,7 @@ class HelloController extends ControllerBase {
 ::: figcaption
 **Листинг 14.** Пример объявления предзагружаемого шрифта в библиотеке.
 :::
-```yaml
+```yaml {"header":"mytheme.libraries.yml"}
 global-styling:
   version: VERSION
   css:
@@ -590,7 +590,7 @@ $config->set('js.compress', TRUE);
 ::: figcaption
 **Листинг 19.** Пример настройки Nginx для раздачи предварительно сжатых Brotli- и gzip-файлов.
 :::
-```nginx
+```nginx {"header":"nginx.conf"}
 location ~ ^/sites/.*/files/css/(.*)\.css$ {
     gzip_static on;
     brotli_static on;
@@ -623,7 +623,7 @@ Gzip-файлы продолжают генерироваться паралле
 ::: figcaption
 **Листинг 20.** Команда `example:hello` — простейший пример регистрации пользовательской команды через `#[AsCommand]`.
 :::
-  ```php
+  ```php {"header":"HelloCommand.php"}
   <?php
 
   declare(strict_types=1);
@@ -667,7 +667,7 @@ Gzip-файлы продолжают генерироваться паралле
 ::: figcaption
 **Листинг 21.** Команда `example:progress` — прогресс-бар и таблица с помощью `SymfonyStyle`.
 :::
-  ```php
+  ```php {"header":"ProgressCommand.php"}
   <?php
 
   declare(strict_types=1);

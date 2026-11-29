@@ -26,7 +26,7 @@
 ::: figcaption
 **Листинг 1** — Генератор производных изображений — `src/DynamicImageStyle/DynamicImageStyle.php`
 :::
-```php
+```php {"header":"DynamicImageStyle.php"}
 <?php
 
 declare(strict_types=1);
@@ -233,7 +233,7 @@ $derivative_uri = $builder->buildUri($source_uri);
 ::: figcaption
 **Листинг 2** — Контроллер доставки изображений — `src/Controller/DynamicImageStyleController.php`
 :::
-```php
+```php {"header":"DynamicImageStyleController.php"}
 <?php
 
 declare(strict_types=1);
@@ -483,7 +483,7 @@ final readonly class DynamicImageStyleController {
 ::: figcaption
 **Листинг 3** — Регистрация маршрутов — `src/Routing/RouteProvider.php`
 :::
-```php
+```php {"header":"RouteProvider.php"}
 <?php
 
 declare(strict_types=1);
@@ -556,7 +556,7 @@ final readonly class RouteProvider {
 ::: figcaption
 **Листинг 4** — Обработчик входящих путей — `src/PathProcessor/DynamicImageStylePathProcessor.php`
 :::
-```php
+```php {"header":"DynamicImageStylePathProcessor.php"}
 <?php
 
 declare(strict_types=1);
@@ -633,7 +633,7 @@ final readonly class DynamicImageStylePathProcessor implements InboundPathProces
 ::: figcaption
 **Листинг 5** — Иммутабельный строитель — `src/DynamicImageStyle/DynamicImageStyleBuilder.php`
 :::
-```php
+```php {"header":"DynamicImageStyleBuilder.php"}
 <?php
 
 declare(strict_types=1);
@@ -744,7 +744,7 @@ $avif_url = $thumbnail->effect('image_convert', ['extension' => 'avif'])->buildU
 ::: figcaption
 **Листинг 6** — Регистрация Twig-фильтров — `src/Twig/DynamicImageStyleExtension.php`
 :::
-```php
+```php {"header":"DynamicImageStyleExtension.php"}
 <?php
 
 declare(strict_types=1);
@@ -881,7 +881,7 @@ final class DynamicImageStyleExtension extends AbstractExtension {
 ::: figcaption
 **Листинг 7** — Регистрация сервисов — `src/ExampleServiceProvider.php`
 :::
-```php
+```php {"header":"ExampleServiceProvider.php"}
 <?php
 
 declare(strict_types=1);

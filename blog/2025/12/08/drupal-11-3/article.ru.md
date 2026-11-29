@@ -96,7 +96,7 @@ IDE: подсказки и автодополнение. Полный отказ
   ::: figcaption
   **Листинг 2.** Пример `#[RenderElement]`-плагина с описанием свойств через `@property`-нотацию:
   :::
-  ```php
+  ```php {"header":"MyElement.php"}
   use Drupal\Core\Render\Attribute\RenderElement;
   use Drupal\Core\Render\Element\RenderElementBase;
   
@@ -150,7 +150,7 @@ IDE: подсказки и автодополнение. Полный отказ
 ::: figcaption
 **Листинг 5.** Пример формы, отправка которой будет производиться при помощи HTMX
 :::
-```php
+```php {"header":"HtmxForm.php"}
 use Drupal\Core\EventSubscriber\MainContentViewSubscriber;
 use Drupal\Core\Form\FormInterface;
 use Drupal\Core\Form\FormStateInterface;
@@ -254,7 +254,7 @@ php web/core/scripts/drupal content:export <entity_type_id> <entity_id>
   php web/core/scripts/drupal content:export node 19 > node-19.yml
   ```
 
-  ```yaml
+  ```yaml {"header":"node-19.yml"}
   default:
     revision_uid:
       -
@@ -397,7 +397,7 @@ $exporter->exportWithDependencies($entity_storage->load(19), 'content');
     **Листинг 8.** Пример использования события `Drupal\Core\DefaultContent\PreExportEvent` для управления
     данными при использовании программного выгрузки содержимого.
   :::
-  ```php
+  ```php {"header":"FooSubscriber.php"}
   use Drupal\commerce_price\Plugin\Field\FieldType\PriceItem;
   use Drupal\Core\DefaultContent\ExportMetadata;
   use Drupal\Core\DefaultContent\PreExportEvent;
@@ -453,7 +453,7 @@ $exporter->exportWithDependencies($entity_storage->load(19), 'content');
 ::: figcaption
 **Листинг 9.** Настройка драйвера MySQLi в `settings.php`
 :::
-  ```php
+  ```php {"header":"settings.php"}
     $databases['default']['default'] = [
       // Прочие настройки, такие как подключение к базе данных, неизменны.
       'driver' => 'mysqli',

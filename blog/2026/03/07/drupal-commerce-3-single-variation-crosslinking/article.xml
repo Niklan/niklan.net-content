@@ -3,7 +3,7 @@
   xsi:noNamespaceSchemaLocation="../../../../article.xsd"
   id="drupal-commerce-3-single-variation-crosslinking"
   created="2026-03-07T16:30:00"
-  updated="2026-03-07T16:30:00">
+  updated="2026-11-29T07:00:00">
   <translations>
     <translation language="ru" primary="true" src="./article.ru.md">
       <title>Drupal Commerce 3: перелинковка товаров с одной вариацией</title>

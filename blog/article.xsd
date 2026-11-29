@@ -35,6 +35,7 @@
         <xs:element ref="tags" minOccurs="0"/>
       </xs:sequence>
       <xs:attribute name="id" type="articleIdType" use="required"/>
+      <!-- created and updated are UTC timestamps. -->
       <xs:attribute name="created" type="xs:dateTime" use="required"/>
       <xs:attribute name="updated" type="xs:dateTime" use="required"/>
     </xs:complexType>

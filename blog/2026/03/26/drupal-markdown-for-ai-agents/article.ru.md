@@ -64,7 +64,7 @@ AI‑агенты всё чаще обращаются к сайтам напр�
 ::: figcaption
 **Листинг 1** — Конвертёр из HTML в Markdown — `src/example/Converter/HtmlToMarkdownConverter.php`
 :::
-```php
+```php {"header":"HtmlToMarkdownConverter.php"}
 <?php
 
 declare(strict_types=1);
@@ -107,7 +107,7 @@ final readonly class HtmlToMarkdownConverter {
 ::: figcaption
 **Листинг 2** — Событие перед конвертацией — `src/example/Llms/LlmsRenderEvent.php`
 :::
-```php
+```php {"header":"LlmsRenderEvent.php"}
 <?php
 
 declare(strict_types=1);
@@ -175,7 +175,7 @@ final class LlmsRenderEvent extends Event {
 ::: figcaption
 **Листинг 3** — Событие пост-обработки — `src/example/Llms/LlmsResponseAlterEvent.php`
 :::
-```php
+```php {"header":"LlmsResponseAlterEvent.php"}
 <?php
 
 declare(strict_types=1);
@@ -237,7 +237,7 @@ final class LlmsResponseAlterEvent extends Event {
 ::: figcaption
 **Листинг 4** — Основной рендерер формата — `src/example/Renderer/LlmsRenderer.php`
 :::
-```php
+```php {"header":"LlmsRenderer.php"}
 <?php
 
 declare(strict_types=1);
@@ -375,7 +375,7 @@ final readonly class LlmsRenderer {
 ::: figcaption
 **Листинг 5** — Подписчик на результат контроллера — `src/example/EventSubscriber/LlmsViewSubscriber.php`
 :::
-```php
+```php {"header":"LlmsViewSubscriber.php"}
 <?php
 
 declare(strict_types=1);
@@ -444,7 +444,7 @@ final readonly class LlmsViewSubscriber implements EventSubscriberInterface {
 ::: figcaption
 **Листинг 6** — Регистрация сервисов — `src/example/ExampleServiceProvider.php`
 :::
-```php
+```php {"header":"ExampleServiceProvider.php"}
 <?php
 
 declare(strict_types=1);
@@ -522,7 +522,7 @@ HTML-версия включает навигацию, боковую панел
 ::: figcaption
 **Листинг 7** — Пример `llms.txt` для корпоративного сайта
 :::
-```markdown
+```markdown {"header":"llms.txt"}
 # ООО «Рога и копыта»
 
 > Производство и продажа строительных материалов. Сайт содержит каталог
@@ -589,7 +589,7 @@ HTML-версия включает навигацию, боковую панел
 ::: figcaption
 **Листинг 10** — Реализация хука `page_attachments` — `src/Hook/PageAttachments.php`
 :::
-```php
+```php {"header":"PageAttachments.php"}
 <?php
 
 declare(strict_types=1);
@@ -680,7 +680,7 @@ final readonly class PageAttachments {
 ::: figcaption
 **Листинг 11** — Реализация обработчика входящих адресов с `.md` — `src/PathProcessor/MarkdownPathProcessor.php`
 :::
-```php
+```php {"header":"MarkdownPathProcessor.php"}
 <?php
 
 declare(strict_types=1);
@@ -728,7 +728,7 @@ final readonly class MarkdownPathProcessor implements InboundPathProcessorInterf
 ::: figcaption
 **Листинг 12** — Реализация обработчика исходящих адресов с `_format=llms` — `src/PathProcessor/LlmsFormatPathProcessor.php`
 :::
-```php
+```php {"header":"LlmsFormatPathProcessor.php"}
 <?php
 
 declare(strict_types=1);
@@ -775,7 +775,7 @@ final readonly class LlmsFormatPathProcessor implements OutboundPathProcessorInt
 ::: figcaption
 **Листинг 13** — Реализация подписчика с пагинацией — `src/EventSubscriber/PagerLlmsSubscriber.php`
 :::
-```php
+```php {"header":"PagerLlmsSubscriber.php"}
 <?php
 
 declare(strict_types=1);
@@ -889,7 +889,7 @@ final readonly class PagerLlmsSubscriber implements EventSubscriberInterface {
 ::: figcaption
 **Листинг 15** — Реализация подписчика с футером для AI-агентов — `src/EventSubscriber/LlmsFooterSubscriber.php`
 :::
-```php
+```php {"header":"LlmsFooterSubscriber.php"}
 <?php
 
 declare(strict_types=1);
@@ -974,7 +974,7 @@ Views для своих страниц принудительно устанав
 ::: figcaption
 **Листинг 16** — Реализация подписчика, добавляющего `html` маршрутам поддержку `llms` формата — `src/EventSubscriber/LlmsRouteSubscriber.php`
 :::
-```php
+```php {"header":"LlmsRouteSubscriber.php"}
 <?php
 
 declare(strict_types=1);

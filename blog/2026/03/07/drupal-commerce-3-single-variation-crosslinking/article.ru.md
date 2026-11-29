@@ -215,7 +215,7 @@
   ::: figcaption
   **Листинг 2** — Регистрация тем‑хука `example_product_variant_selector` в `src/Hook/Theme.php`
   :::
-```php
+```php {"header":"Theme.php"}
 <?php
 
 declare(strict_types=1);
@@ -245,7 +245,7 @@ final readonly class Theme {
   ::: figcaption
   **Листинг 3** — Шаблон тем‑хука `example_product_variant_selector` — `templates/example-product-variant-selector.html.twig`
   :::
-```twig
+```twig {"header":"example-product-variant-selector.html.twig"}
 {#
 /**
  * @file
@@ -289,7 +289,7 @@ final readonly class Theme {
   ::: figcaption
   **Листинг 4** — CSS-стили тем‑хука `example_product_variant_selector` — `css/product-variant-selector.css`
   :::
-```css
+```css {"header":"product-variant-selector.css"}
 .product-variant-selector {
   display: flex;
   flex-direction: column;
@@ -343,7 +343,7 @@ final readonly class Theme {
   ::: figcaption
   **Листинг 5** — Регистрация библиотеки `product-variant-selector` для шаблона — `example.libraries.yml`
   :::
-```yaml
+```yaml {"header":"example.libraries.yml"}
 product-variant-selector:
   css:
     theme:
@@ -359,7 +359,7 @@ product-variant-selector:
   ::: figcaption
   **Листинг 6** — Хранилище для вариаций товаров
   :::
-```php {"highlighted_lines":"28"}
+```php {"header":"ProductVariationRepository.php","highlighted_lines":"28"}
 <?php
 
 declare(strict_types=1);
@@ -403,7 +403,7 @@ final readonly class ProductVariationRepository {
   ::: figcaption
   **Листинг 7** — Регистрация сервисов модуля `example` в `example.services.yml`
   :::
-```yaml
+```yaml {"header":"example.services.yml"}
 services:
   _defaults:
     autowire: true
@@ -420,7 +420,7 @@ services:
   ::: figcaption
   **Листинг 8** — Реализация выбора опций в `src/Hook/ProductVariantSelector.php`
   :::
-```php
+```php {"header":"ProductVariantSelector.php"}
 <?php
 
 declare(strict_types=1);
@@ -664,7 +664,7 @@ final readonly class ProductVariantSelector {
   ::: figcaption
   **Листинг 9** — Реализация в `src/Data/ParameterValue.php`
   :::
-```php
+```php {"header":"ParameterValue.php"}
 <?php
 
 declare(strict_types=1);
@@ -692,7 +692,7 @@ final readonly class ParameterValue {
   ::: figcaption
   **Листинг 10** — Реализация контракта в `src/Contract/ParameterResolver.php`
   :::
-```php
+```php {"header":"ParameterResolver.php"}
 <?php
 
 declare(strict_types=1);
@@ -738,7 +738,7 @@ interface ParameterResolver {
   ::: figcaption
   **Листинг 11** — Реализация резолвера параметров для типа поля `entity_reference` в `src/Resolver/EntityReferenceParameterResolver.php`
   :::
-```php
+```php {"header":"EntityReferenceParameterResolver.php"}
 <?php
 
 declare(strict_types=1);
@@ -817,7 +817,7 @@ final readonly class EntityReferenceParameterResolver implements ParameterResolv
   ::: figcaption
   **Листинг 12** — Реализация резолвера параметров для типа поля `list_string` в `src/Resolver/ListStringParameterResolver.php`
   :::
-```php
+```php {"header":"ListStringParameterResolver.php"}
 <?php
 
 declare(strict_types=1);
@@ -887,7 +887,7 @@ final readonly class ListStringParameterResolver implements ParameterResolver {
   ::: figcaption
   **Листинг 13** — Реализация селектора для резолверов параметров в `src/Resolver/ParameterResolverSelector.php`
   :::
-```php
+```php {"header":"ParameterResolverSelector.php"}
 <?php
 
 declare(strict_types=1);
@@ -933,7 +933,7 @@ final readonly class ParameterResolverSelector {
 ::: figcaption
 **Листинг 14** — Реализация маппера параметров вариантов в `src/Mapper/ProductVariantParameterMapper.php`
 :::
-```php
+```php {"header":"ProductVariantParameterMapper.php"}
 <?php
 
 declare(strict_types=1);
@@ -1144,7 +1144,7 @@ final readonly class ProductVariantParameterMapper {
 ::: figcaption
 **Листинг 15** — Реализация выбора опций с произвольными полями в `src/Hook/ProductVariantSelector.php`
 :::
-```php {"highlighted_lines":"14,24,84,91,93-95,99-101,105-107,109,119-120,122"}
+```php {"header":"ProductVariantSelector.php","highlighted_lines":"14,24,84,91,93-95,99-101,105-107,109,119-120,122"}
 <?php
 
 declare(strict_types=1);
@@ -1301,7 +1301,7 @@ final readonly class ProductVariantSelector {
 ::: figcaption
 **Листинг 16** — Регистрация сервисов модуля `example` в `example.services.yml`
 :::
-```yaml {"highlighted_lines":"4"}
+```yaml {"header":"example.services.yml","highlighted_lines":"4"}
 services:
   _defaults:
     autowire: true
@@ -1331,7 +1331,7 @@ services:
 ::: figcaption
 **Листинг 17** — Пакетное обновление для разделения товаров по принципу «1 товар — 1 вариация» — `src/Hook/PostUpdateSplitProductVariations.php`
 :::
-```php
+```php {"header":"PostUpdateSplitProductVariations.php"}
 <?php
 
 declare(strict_types=1);
@@ -1475,7 +1475,7 @@ final readonly class PostUpdateSplitProductVariations implements ContainerInject
 ::: figcaption
 **Листинг 18** — Точка входа пакетного обновления — `example.post_update.php`
 :::
-```php
+```php {"header":"example.post_update.php"}
 <?php
 
 declare(strict_types=1);
@@ -1604,7 +1604,7 @@ function example_post_update_split_product_variations(array &$sandbox): string {
   ::: figcaption
   **Листинг 19** — Новые методы в `src/Mapper/ProductVariantParameterMapper.php`
   :::
-```php
+```php {"header":"ProductVariantParameterMapper.php"}
   /**
    * @param list<\Drupal\commerce_product\Entity\ProductVariationInterface> $variations
    * @param array<string, \Drupal\example\Data\ParameterValue> $parameter_values
@@ -1655,7 +1655,7 @@ function example_post_update_split_product_variations(array &$sandbox): string {
   ::: figcaption
   **Листинг 20** — Обновлённый метод `::prepareGroups()` — `src/Hook/ProductVariantSelector.php`
   :::
-```php {"highlighted_lines":"2,9,26,28,30-48"}
+```php {"header":"ProductVariantSelector.php","highlighted_lines":"2,9,26,28,30-48"}
   /**
    * @return array<string, array{label: string, variants: non-empty-array<string, array{value: string, url: ?string, is_active: bool, is_disabled: bool}>}>
    */
@@ -1724,7 +1724,7 @@ function example_post_update_split_product_variations(array &$sandbox): string {
   ::: figcaption
   **Листинг 21** — Обновлённый шаблон — `templates/example-product-variant-selector.html.twig`
   :::
-```twig {"highlighted_lines":"12,14,28-31"}
+```twig {"header":"example-product-variant-selector.html.twig","highlighted_lines":"12,14,28-31"}
 {#
 /**
  * @file
@@ -1775,7 +1775,7 @@ function example_post_update_split_product_variations(array &$sandbox): string {
   ::: figcaption
   **Листинг 22** — Стиль для недоступных вариантов — `css/product-variant-selector.css`
   :::
-```css
+```css {"header":"product-variant-selector.css"}
 .product-variant-selector__variant--disabled {
   cursor: not-allowed;
   color: #999;

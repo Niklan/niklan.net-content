@@ -18,7 +18,7 @@
 ::: figcaption
 **Листинг 1** — Политика отключения улучшений — `src/Pager/PaginationPathPolicy.php`
 :::
-```php
+```php {"header":"PaginationPathPolicy.php"}
 <?php
 
 declare(strict_types=1);
@@ -82,7 +82,7 @@ final class PaginationPathPolicy {
 ::: figcaption
 **Листинг 2** — Обработчик для смещения номера страницы — `src/Pager/PageNumberPathProcessor.php`
 :::
-```php
+```php {"header":"PageNumberPathProcessor.php"}
 <?php
 
 declare(strict_types=1);
@@ -178,7 +178,7 @@ final readonly class PageNumberPathProcessor implements InboundPathProcessorInte
 ::: figcaption
 **Листинг 3** — Препроцессор для стандартного пагинатора (`pager`) и мини-пагинатора Views (`views_mini_pager`) — `src/Hook/PreprocessPager.php`
 :::
-```php
+```php {"header":"PreprocessPager.php"}
 <?php
 
 declare(strict_types=1);
@@ -251,7 +251,7 @@ final readonly class PreprocessPager {
 ::: figcaption
 **Листинг 4** — Реализация токена `[url:absolute-with-page]` — `src/Hook/UrlWithPageToken.php`
 :::
-```php
+```php {"header":"UrlWithPageToken.php"}
 <?php
 
 declare(strict_types=1);
@@ -348,7 +348,7 @@ final readonly class UrlWithPageToken {
 ::: figcaption
 **Листинг 5** — Подмена canonical после сборки страницы
 :::
-```php
+```php {"header":"CanonicalWithPage.php"}
 <?php
 
 declare(strict_types=1);
@@ -458,7 +458,7 @@ final readonly class CanonicalWithPage {
 ::: figcaption
 **Листинг 6** — Подписчик с редиректом для дублей первой страницы — `src/Pager/FirstPageRedirect.php`
 :::
-```php
+```php {"header":"FirstPageRedirect.php"}
 <?php
 
 declare(strict_types=1);
@@ -531,7 +531,7 @@ final readonly class FirstPageRedirect implements EventSubscriberInterface {
 ::: figcaption
 **Листинг 7** — Подписчик для невалидных и несуществующих страниц — `src/Pager/InvalidPageNotFound.php`
 :::
-```php
+```php {"header":"InvalidPageNotFound.php"}
 <?php
 
 declare(strict_types=1);
@@ -635,7 +635,7 @@ final readonly class InvalidPageNotFound implements EventSubscriberInterface {
 ::: figcaption
 **Листинг 8** — Декоратор Pager Manager с проверкой диапазона — `src/Pager/RangeCheckedPagerManager.php`
 :::
-```php
+```php {"header":"RangeCheckedPagerManager.php"}
 <?php
 
 declare(strict_types=1);
@@ -750,7 +750,7 @@ final readonly class RangeCheckedPagerManager implements PagerManagerInterface {
 ::: figcaption
 **Листинг 9** — Декоратор для резолвера заголовков — `src/Pager/PageSuffixTitleResolver.php`
 :::
-```php
+```php {"header":"PageSuffixTitleResolver.php"}
 <?php
 
 declare(strict_types=1);
@@ -853,7 +853,7 @@ final readonly class PageSuffixTitleResolver implements TitleResolverInterface {
 ::: figcaption
 **Листинг 10** — Пример использования атрибута `_title_page_suffix` на собственных маршрутах
 :::
-```yaml
+```yaml {"header":"example.routing.yml"}
 example.foo:
   path: '/foo'
   defaults:
@@ -864,7 +864,7 @@ example.foo:
     _permission: 'access content'
 ```
 
-```php
+```php {"header":"FooController.php"}
 #[Route(
   path: '/foo',
   name: 'example.foo',
@@ -883,7 +883,7 @@ example.foo:
 ::: figcaption
 **Листинг 11** — Пример добавления атрибута `_title_page_suffix` на сторонние маршруты — `src/Pager/ArticlesTitlePageSuffixRouteSubscriber.php`
 :::
-```php
+```php {"header":"ArticlesTitlePageSuffixRouteSubscriber.php"}
 <?php
 
 declare(strict_types=1);
@@ -911,7 +911,7 @@ final class ArticlesTitlePageSuffixRouteSubscriber extends RouteSubscriberBase {
 ::: figcaption
 **Листинг 12** — Препроцессор для добавления суффикса в заголовок страницы — `src/Hook/PreprocessPageTitleSuffix.php`
 :::
-```php
+```php {"header":"PreprocessPageTitleSuffix.php"}
 <?php
 
 declare(strict_types=1);
@@ -993,7 +993,7 @@ final readonly class PreprocessPageTitleSuffix {
 ::: figcaption
 **Листинг 13** — Реализация токена `[current-page:paged-text:?]` — `src/Hook/PagedTextToken.php`
 :::
-```php
+```php {"header":"PagedTextToken.php"}
 <?php
 
 declare(strict_types=1);
@@ -1093,7 +1093,7 @@ final readonly class PagedTextToken {
 ::: figcaption
 **Листинг 14** — Подстановка плейсхолдера после сборки страницы
 :::
-```php
+```php {"header":"PagedTextPlaceholder.php"}
 <?php
 
 declare(strict_types=1);
