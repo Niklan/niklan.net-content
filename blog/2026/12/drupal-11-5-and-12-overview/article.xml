@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../article.xsd"
+  id="drupal-11-5-and-12-overview"
+  created="2026-12-07T19:50:00"
+  updated="2026-12-07T19:50:00">
+  <translations>
+    <translation language="ru" primary="true" src="./article.ru.md">
+      <title>Drupal 11.5 и 12: Обзор ключевых изменений</title>
+      <description>
+        Design Tokens API, ООП-схема базы данных, мгновенные очереди, условные хуки, явное управление порядком
+        загрузки и агрегацией библиотек — плюс руководство по обновлению.
+      </description>
+      <poster src="./image/poster.ru.png"/>
+    </translation>
+  </translations>
+  <tags>
+    <tag>drupal</tag>
+  </tags>
+</article>
