@@ -1214,8 +1214,8 @@ dr cache:rebuild
 - Прогоните тесты. Релизные пакеты ядра больше не содержат тесты, поэтому для тестов против тегированного релиза ставьте `drupal/core` из исходников: `composer config --global preferred-install.drupal/core source` (настройка действует на все проекты пользователя на машине; в CI выполните её в том же джобе до `composer install`). Остальные пакеты остаются на dist — в отличие от `composer install --prefer-source`, который клонирует всё.[^core-releases-no-tests]
 - Прогоните крон и посмотрите свежие записи лога: `dr cron`, затем `dr watchdog:tail`. Ошибки из cron-хуков — например, обращение к сервису или функции удалённого модуля — попадают в watchdog. Если же включённый модуль отсутствует в кодовой базе целиком, `dr cron` упадёт уже на бутстрапе с ошибкой про `.info.yml`, и в watchdog ничего не будет.
 
-[^drupal-11-5-release]: [Drupal 11.5.0](https://www.drupal.org/project/drupal/releases/11.5.0). _Релизы Drupal._ Не опубликовано на момент выхода материала.
-[^drupal-12-release]: [Drupal 12.0.0](https://www.drupal.org/project/drupal/releases/12.0.0). _Релизы Drupal._ Не опубликовано на момент выхода материала.
+[^drupal-11-5-release]: [Drupal 11.5.0](https://www.drupal.org/project/drupal/releases/11.5.0). _Релизы Drupal._ Дата обращения: 2026-12-11.
+[^drupal-12-release]: [Drupal 12.0.0](https://www.drupal.org/project/drupal/releases/12.0.0). _Релизы Drupal._ Дата обращения: 2026-12-11.
 [^hook-depends-on-module]: [HookDependsOnModule attribute allows to conditionally register hooks](https://www.drupal.org/node/3548805). _История изменений Drupal Core_. Дата обращения: 2026-06-16.
 [^promoted-to-front-page-renamed]: ['Promoted to front page' terminology changed to 'Promoted'](https://www.drupal.org/node/3593641). _История изменений Drupal Core_. Дата обращения: 2026-06-10.
 [^user-login-cli-command]: [Add user:login console command](https://git.drupalcode.org/project/drupal/-/commit/761f8a859d3f1b61572571d6caee408a79318d48). _Коммит в репозитории Drupal Core_.
