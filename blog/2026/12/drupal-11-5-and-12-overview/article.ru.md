@@ -1044,7 +1044,7 @@ Percona Server больше не поддерживается.[^percona-removed]
 
 1. **Обновите ядро до 11.5.** Минимальная версия для перехода на Drupal 12 — 11.3.0: в 12.0 удалены хуки обновления (update hooks), добавленные до неё.[^update-11-3-before-12] Но обновиться до 11.5 всё равно стоит: большинство контриб-замен удалённых модулей требуют ядро 11.4 или 11.5 (исключения — Ban, Shortcut и Stable 9, которым достаточно 11.2–11.3).
 
-2. **Проверьте системные требования.** Drupal 12 требует PHP 8.5, MySQL 8.0 / MariaDB 10.11 / PostgreSQL 18 / SQLite 3.45; Composer 2.9.3 рекомендуется. Полный список — в разделе «Обновлённые системные требования для Drupal 12».[^drupal-12-system-requirements] Проверьте все окружения: dev, stage и production. Если обновляетесь через Drush, понадобится Drush 14 — Drush 13 с Drupal 12 несовместим.
+2. **Проверьте системные требования.** Drupal 12 требует PHP 8.5, MySQL 8.0 / MariaDB 10.11 / PostgreSQL 18 / SQLite 3.45; Composer 2.9.3 рекомендуется. Полный список — в разделе «Обновлённые системные требования для Drupal 12».[^drupal-12-system-requirements] Проверьте все окружения: dev, stage и production. Если обновляетесь через Drush, понадобится Drush 15: Drush 13 с Drupal 12 несовместим, а ветка Drush 14 так и не была выпущена.[^drush-15]
 
 3. **Обновите сторонние расширения.** Сначала обновите все контриб-проекты до последних версий, совместимых с Drupal 11. Если для проекта ещё нет релиза с поддержкой Drupal 12, изучите его очередь задач: возможно, патч уже есть — тогда его стоит протестировать. Также проверьте, не вышел ли новый мажорный релиз, совместимый с Drupal 11 и 12.
 
@@ -1058,6 +1058,8 @@ Percona Server больше не поддерживается.[^percona-removed]
    ```
 
    `upgrade-status:report` проверяет окружение и собирает сводку по проектам, `upgrade-status:analyze` сканирует код. Как читать группы отчёта, что делать с «Fix with rector» и когда отключать модуль — в разделе «Разбор отчёта Upgrade Status» ниже.
+
+   Обе команды поставляет сам модуль как Drush-команды, а Drush 15 их больше не обнаруживает: своих команд для `dr` у модуля на момент публикации нет. Поэтому отчёт снимайте до перехода на Drush 15, а если уже перешли — запускайте сканирование из интерфейса на `/admin/reports/upgrade-status`.
 
 5. **Приведите в порядок собственный код.** В `*.info.yml` укажите `core_version_requirement: ^11 || ^12`. Если модуль использует API, появившиеся в 11.5, — `^11.5 || ^12`. Затем устраните ошибки из группы «Fix now» и обновите требования в `composer.json` (`"drupal/core": "^11 || ^12"`). Отдельно проверьте:
 
@@ -1173,7 +1175,7 @@ This module is installed on your site but is no longer provided by Core.
 Обновите зависимости:
 
 ```bash
-composer require 'drupal/core-recommended:~12.0.0' 'drupal/core-composer-scaffold:~12.0.0' 'drush/drush:^14' --no-update
+composer require 'drupal/core-recommended:~12.0.0' 'drupal/core-composer-scaffold:~12.0.0' 'drush/drush:^15' --no-update
 composer require --dev 'drupal/core-dev:~12.0.0' --no-update
 composer update --dry-run
 composer update --with-all-dependencies
@@ -1187,24 +1189,30 @@ composer update --with-all-dependencies
 
 Версию ядра задаёт либо `drupal/core`, либо `drupal/core-recommended` — но не оба сразу: у `core-recommended` своя точная версия ядра, и дублирующее требование начнёт с ним расходиться. Официальная инструкция рекомендует `core-recommended`, поэтому явный `drupal/core` нужно удалить: `composer remove drupal/core --no-update`.
 
-Drush 14 выходит вместе с Drupal 12. Если стабильного релиза ещё нет, временно используйте `drush/drush:^14@dev`.
+Drush 15 совместим и с Drupal 11.5, и с 12, поэтому поставить его можно ещё до перехода на Drupal 12. Ветка Drush 14 так и не будет выпущена: её оставили только для тех, кому нужно сохранить обнаружение Drush-команд контриба после обновления, и поддержки у неё нет.[^drush-15] На момент публикации вышел только `15.0.0-rc1` — если стабильного релиза ещё нет, добавьте флаг стабильности: `drush/drush:^15@rc`.
+
+::: warning [Drush 15 меняет точку входа]
+Drush 15 не поставляет обёртку `drush`: его команды регистрируются в консольном приложении ядра `dr` (`vendor/bin/dr`), которое появилось в Drupal 11.4.[^dr-cli] Вместе с обёрткой уходят site aliases, файлы `drush.yml`, обнаружение Drush-команд в контрибе и собственных модулях, а также часть редко используемых команд — `sql:sync`, `core:rsync`, `migrate:*`, `generate`, `views:*`.
+
+Команды ниже вызываются через `dr`. Часть этих команд приходит из ядра (`cache:rebuild`, `config:export`, `cron`), часть — из Drush 15 (`updatedb`, `config:status`, `watchdog:tail`), без Drush их не будет.
+:::
 
 Затем выполните обновление базы данных, экспортируйте изменения в конфигурациях и пересоберите кеш:
 
 ```bash
-drush updatedb:status
-drush updatedb -y
-drush config:export -y
-drush cache:rebuild
+dr updatedb:status
+dr updatedb
+dr config:export -y
+dr cache:rebuild
 ```
 
 ### После обновления
 
 - Проверьте «Отчёты» → «Отчёт о состоянии»: не должно остаться ошибок `Unresolved dependency` и предупреждений об obsolete/deprecated расширениях.
-- Сравните активную конфигурацию с экспортированной (`drush config:status`), затем просмотрите diff экспорта в git (`git diff`). Часть изменений ожидаема: например, при обновлении с 11.4 и раньше появится diff в форматах Filter HTML — `allowed_html` теперь хранится отсортированным. Главная страница при обновлении не меняется: `/admin/welcome` — значение по умолчанию только для новых установок стандартного профиля.
+- Сравните активную конфигурацию с экспортированной (`dr config:status`), затем просмотрите diff экспорта в git (`git diff`). Часть изменений ожидаема: например, при обновлении с 11.4 и раньше появится diff в форматах Filter HTML — `allowed_html` теперь хранится отсортированным. Главная страница при обновлении не меняется: `/admin/welcome` — значение по умолчанию только для новых установок стандартного профиля.
 - Если вы поддерживаете собственный `robots.txt`, проверьте правила для `/search/`, `/search?` и их вариантов через `index.php`. В поставляемом с ядром файле этих строк больше нет: они появились в 11.4.0 и удалены в 12 вместе с модулем Search. Если вы перешли на contrib-модуль Search, правила нужно вернуть вручную; при другом поиске или его отсутствии они, скорее всего, лишние.[^robots-search-removed]
 - Прогоните тесты. Релизные пакеты ядра больше не содержат тесты, поэтому для тестов против тегированного релиза ставьте `drupal/core` из исходников: `composer config --global preferred-install.drupal/core source` (настройка действует на все проекты пользователя на машине; в CI выполните её в том же джобе до `composer install`). Остальные пакеты остаются на dist — в отличие от `composer install --prefer-source`, который клонирует всё.[^core-releases-no-tests]
-- Прогоните крон и посмотрите свежие записи лога: `drush cron`, затем `drush watchdog:tail`. Ошибки из cron-хуков — например, обращение к сервису или функции удалённого модуля — попадают в watchdog. Если же включённый модуль отсутствует в кодовой базе целиком, `drush cron` упадёт уже на бутстрапе с ошибкой про `.info.yml`, и в watchdog ничего не будет.
+- Прогоните крон и посмотрите свежие записи лога: `dr cron`, затем `dr watchdog:tail`. Ошибки из cron-хуков — например, обращение к сервису или функции удалённого модуля — попадают в watchdog. Если же включённый модуль отсутствует в кодовой базе целиком, `dr cron` упадёт уже на бутстрапе с ошибкой про `.info.yml`, и в watchdog ничего не будет.
 
 [^drupal-11-5-release]: [Drupal 11.5.0](https://www.drupal.org/project/drupal/releases/11.5.0). _Релизы Drupal._ Не опубликовано на момент выхода материала.
 [^drupal-12-release]: [Drupal 12.0.0](https://www.drupal.org/project/drupal/releases/12.0.0). _Релизы Drupal._ Не опубликовано на момент выхода материала.
@@ -1438,3 +1446,5 @@ _История изменений Drupal Core_. Дата обращения: 20
 [^eslint-10]: [Drupal core uses ESLint 10 and eslint-plugin-import-x](https://www.drupal.org/node/3643168). _История изменений Drupal Core_. Дата обращения: 2026-12-03.
 [^field-config-interface-extends]: [Field's FieldConfigInterface extends Core's FieldConfigInterface](https://www.drupal.org/node/2830227). _История изменений Drupal Core_. Дата обращения: 2026-12-07.
 [^deprecated-service-property-trait-versions]: [DeprecatedServicePropertyTrait now supports deprecating service properties in contributed modules](https://www.drupal.org/node/3642994). _История изменений Drupal Core_. Дата обращения: 2026-12-09.
+[^drush-15]: [Drush 15: The Doctor will see you now](https://weitzman.github.io/blog/drush-15). _Блог Moshe Weitzman._ Таблица совместимости версий — [на drush.org](https://www.drush.org/15.x/install/#drupal-compatibility). Дата обращения: 2026-12-11.
+[^dr-cli]: [dr - Drupal CLI capable of running commands from modules](https://www.drupal.org/node/3584928). _История изменений Drupal Core_. Дата обращения: 2026-12-11.
