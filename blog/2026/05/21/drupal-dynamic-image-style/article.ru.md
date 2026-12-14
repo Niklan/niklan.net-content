@@ -640,7 +640,7 @@ declare(strict_types=1);
 
 namespace Drupal\example\DynamicImageStyle;
 
-final readonly class DynamicImageStyleBuilder implements \Stringable {
+final readonly class DynamicImageStyleBuilder implements \Stringable, \JsonSerializable {
 
   private const string DEFAULT_FORMAT = 'webp';
 
@@ -659,6 +659,11 @@ final readonly class DynamicImageStyleBuilder implements \Stringable {
       return '';
     }
     return $this->dynamicImageStyle->buildUrl($this->uri, $this->resolveEffects());
+  }
+
+  #[\Override]
+  public function jsonSerialize(): string {
+    return (string) $this;
   }
 
   public function effect(string $id, array $data = []): self {
@@ -735,6 +740,20 @@ $avif_url = $thumbnail->effect('image_convert', ['extension' => 'avif'])->buildU
 Важный нюанс: для работы `__toString()` URI должен быть передан в конструктор при создании экземпляра строителя. В чистом PHP-коде это необязательно — там мы вызываем `buildUrl($uri)` напрямую. В шаблонах Twig, наоборот, удобнее начинать с URI: сначала передаём его в строитель, а затем добавляем эффекты. Логика работы идентична, отличается лишь порядок вызовов.
 
 В итоге, независимо от способа работы, реализация `\Stringable` заметно упрощает код в шаблонах. Вам больше не нужно помнить о дополнительных методах — всё происходит автоматически.
+
+Кроме `\Stringable`, строитель реализует `\JsonSerializable`. Этот контракт нужен для валидации пропсов компонентов Single Directory Components — о нём в выноске ниже.
+
+::: note [Объект в пропсах SDC с Drupal 11.5]
+Начиная с [Drupal 11.5][drupal-11-5-overview] строже валидируются пропсы компонентов Single Directory Components. При включённых ассертах (`zend.assertions=1`) объект в пропе, объявленном в схеме как `string`, прерывает рендер исключением `Drupal\Core\Render\Component\Exception\InvalidComponentException`: `ComponentValidator` сериализует пропсы через `json_encode()`, обычный объект превращается в `{}` и проверяется как `object`.
+
+Поэтому строитель реализует `\JsonSerializable`: `::jsonSerialize()` возвращает `(string) $this`, в JSON попадает готовый URL, и схема проходит проверку. Одного `\Stringable` здесь мало — если объект передаётся в проп напрямую, без вывода через `{{ }}`, конверсии в строку не происходит:
+
+```twig
+{% include 'example:image' with {
+  src: image.uri|image_scale_crop(220, 220),
+} only %}
+```
+:::
 
 ## Интеграция с Twig
 
@@ -945,6 +964,7 @@ final readonly class ExampleServiceProvider implements ServiceProviderInterface 
 [inbound-outbound-processor]: ../../../../2018/05/30/drupal-8-inbound-outbound-processor/article.ru.md
 [twig-extension]: ../../../../2017/08/08/drupal-8-how-to-create-a-custom-twig-extension/article.ru.md
 [services]: ../../../../2017/06/21/drupal-8-services/article.ru.md
+[drupal-11-5-overview]: ../../../../2026/12/drupal-11-5-and-12-overview/article.ru.md
 
 [^effects]: Эффект — операция (плагин `#[ImageEffect]`) над исходным изображением. Эффекты вызываются последовательно в порядке, заданном стилем. Они не обязательно меняют визуал: например, могут удалять метаданные, не влияющие на картинку.
 

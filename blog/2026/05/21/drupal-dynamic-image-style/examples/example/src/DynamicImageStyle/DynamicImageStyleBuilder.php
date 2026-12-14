@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\example\DynamicImageStyle;
 
-final readonly class DynamicImageStyleBuilder implements \Stringable {
+final readonly class DynamicImageStyleBuilder implements \Stringable, \JsonSerializable {
 
   private const string DEFAULT_FORMAT = 'webp';
 
@@ -23,6 +23,11 @@ final readonly class DynamicImageStyleBuilder implements \Stringable {
       return '';
     }
     return $this->dynamicImageStyle->buildUrl($this->uri, $this->resolveEffects());
+  }
+
+  #[\Override]
+  public function jsonSerialize(): string {
+    return (string) $this;
   }
 
   public function effect(string $id, array $data = []): self {
